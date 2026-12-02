@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rocket-recovery-tabu"
+version = "0.1.0"
+description = "Optymalizacja układu odzysku rakiety FAR-OUT z wykorzystaniem algorytmu Tabu Search"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[project.scripts]
+rocket-experiments = "rocket_recovery.experiments:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
