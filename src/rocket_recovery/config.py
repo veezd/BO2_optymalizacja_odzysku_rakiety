@@ -13,7 +13,7 @@ class VariableSpec:
     step: float
 
     @property
-    def num_values(self) -> int:
+    def num_values(self) -> int: # useless? nie widze narazie zastosowan dla tej metody
         return round((self.max_value - self.min_value) / self.step) + 1
 
 
@@ -29,21 +29,21 @@ GRID_SPECS: dict[str, VariableSpec] = {
 class Solution:
     """Wektor zmiennych decyzyjnych x = (Sd, Sm, hm, td)."""
 
-    sd: float
-    sm: float
-    hm: float
-    td: float
+    sd: float # powierzchnia oporowa pilota Cd*Ad
+    sm: float # powierzchnia oporowa glownego Cm*Am
+    hm: float # wysokosc otwarcia spadochronu glownego
+    td: float # opoznienie otwarcia pilota po apogeum
 
 
 @dataclass(frozen=True)
 class RocketParams:
     """Parametry fizyczne rakiety FAR-OUT i ustawienia symulacji."""
 
-    mass: float = 63.6
-    apogee: float = 7000.0
-    dt: float = 0.01
-    drogue_inflation_time: float = 0.5
-    main_inflation_time: float = 1.0
+    mass: float = 63.6 # masa rakiety xd
+    apogee: float = 7000.0 # wysokosc na ktora leci rakieta
+    dt: float = 0.01 # najmniejsza probka czasu
+    drogue_inflation_time: float = 0.5 # czas otwarcia pilota, zalezny od wielkosci? mozna zastosowac przyblizenie
+    main_inflation_time: float = 1.0 # podobnie co wyzej
     gravity: float = 9.80665
 
 
@@ -51,19 +51,19 @@ class RocketParams:
 class ConstraintLimits:
     """Ograniczenia lotu wg wymagań EuRoC i wytrzymałości lin."""
 
-    max_landing_velocity: float = 9.0
-    max_cord_force: float = 7500.0
-    min_drogue_velocity: float = 23.0
-    max_drogue_velocity: float = 46.0
-    max_main_altitude: float = 450.0
+    max_landing_velocity: float = 9.0 # max, m/s
+    max_cord_force: float = 7500.0 # max, N, wspolczynnik bezpieczenstwa 2, faktyczny max lin 15kN
+    min_drogue_velocity: float = 23.0 # m/s
+    max_drogue_velocity: float = 46.0 # m/s
+    max_main_altitude: float = 450.0 # m. Dla otwarcia glownego spadochronu.
 
 
 @dataclass(frozen=True)
 class TabuConfig:
     """Parametry algorytmu Tabu Search."""
 
-    tenure: int = 7
-    step_multipliers: tuple[int, ...] = (1, 5)
+    tenure: int = 7 # kadencja, testowac 3,5,10 w experiments
+    step_multipliers: tuple[int, ...] = (1, 5) # kroki, jakie moze wykonywac algorytm
     max_iter: int = 150
-    max_no_improve: int = 40
-    penalty_weight: float = 1000.0
+    max_no_improve: int = 40 # warunki wyjscia z algorytmu
+    penalty_weight: float = 1000.0 # waga kary, do przekminy w trakcie implementacji penalty w jaki sposob to bedzie oddzialywac
