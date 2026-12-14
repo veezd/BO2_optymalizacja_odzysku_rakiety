@@ -16,14 +16,14 @@ class EvaluationResult:
     feasible: bool
     sim_result: SimulationResult
 
-
 def compute_penalty(
     sim_result: SimulationResult,
     solution: Solution,
-    limits: ConstraintLimits | None = None,
+    limits: ConstraintLimits,
     weight: float = 1000.0,
 ) -> float:
     """Oblicza karę za naruszenia ograniczeń (domyślnie +10 s za 1% przekroczenia)."""
+        
     raise NotImplementedError("TODO: zaimplementować karę dla wszystkich pięciu grup ograniczeń")
 
 

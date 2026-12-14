@@ -11,7 +11,7 @@ class SimulationResult:
 
     descent_time: float
     landing_velocity: float
-    peak_force: float
+    cord_force: float
     drogue_velocity: float
     drogue_altitude: float
 
