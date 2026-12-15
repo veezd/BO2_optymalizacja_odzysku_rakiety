@@ -17,11 +17,6 @@ class TestSkeleton(unittest.TestCase):
         self.assertEqual(move.direction, -1)
         self.assertEqual(move.reverse_key, ("sd", 1))
 
-    def test_tabu_stub_raises_not_implemented(self) -> None:
-        sol = experiments.DEFAULT_START
-        with self.assertRaises(NotImplementedError):
-            tabu.tabu_search(sol)
-
 
 if __name__ == "__main__":
     unittest.main()
